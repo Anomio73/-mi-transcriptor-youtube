@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Transcriber | Premium</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>YouTube <span>Transcriber</span></h1>
+            <p>Obtén el texto de cualquier video en segundos.</p>
+        </header>
+
+        <section class="input-section glass">
+            <div class="input-group">
+                <input type="text" id="youtube-url" placeholder="Pega el enlace de YouTube aquí..." autocomplete="off">
+                <button id="transcribe-btn">Transcribir</button>
+            </div>
+            <div id="error-msg" class="error-msg hidden"></div>
+        </section>
+
+        <section id="result-section" class="result-section glass hidden">
+            <div class="result-header">
+                <div class="info">
+                    <span id="video-lang" class="badge">Idioma: Desconocido</span>
+                    <span id="word-count" class="badge">0 palabras</span>
+                </div>
+                <button id="copy-btn" class="secondary-btn">Copiar texto</button>
+            </div>
+            <div class="transcript-container">
+                <pre id="transcript-text"></pre>
+            </div>
+        </section>
+
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p>Procesando video...</p>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
